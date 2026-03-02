@@ -2,6 +2,7 @@ package com.erndestdev.facturacion_prod.controller;
 
 import com.erndestdev.facturacion_prod.dto.ProductDTO;
 import com.erndestdev.facturacion_prod.service.ProductService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,7 +13,10 @@ import java.util.List;
 @RestController
 //Anotación para definir la ruta principal de nuestro endpoint
 @RequestMapping("/api/v1/products")
+//Nos ayuda a crear logs de errores o información
+@Slf4j
 public class ProductController {
+
     public final ProductService productService;
 
     public ProductController(ProductService productService) {
@@ -21,6 +25,7 @@ public class ProductController {
     //Usamos la anotación de PostMapping para indicar que nuestro endPoint es de tipo POST
     @PostMapping
     public ResponseEntity<ProductDTO> save(@RequestBody ProductDTO productDTO){
+        log.info("El objeto a crear es este: {}", productDTO);
         return  new ResponseEntity<>(productService.save(productDTO), HttpStatus.CREATED);
     }
 
